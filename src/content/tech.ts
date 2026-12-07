@@ -15,10 +15,10 @@ export const techGroups: TechGroup[] = [
       { label: 'Codex', icon: '/icons/openai.svg' },
       { label: 'Devin', icon: '/icons/devin.svg' },
       { label: 'Antigravity', icon: '/icons/antigravity.png' },
-      { label: 'MCP', fa: 'fa-solid fa-plug' },
+      { label: 'MCP' },
       { label: 'LangChain', icon: '/icons/langchain.svg' },
-      { label: 'Agentic AI', fa: 'fa-solid fa-robot' },
-      { label: 'LLMs', fa: 'fa-solid fa-brain' },
+      { label: 'Agentic AI' },
+      { label: 'LLMs' },
     ],
   },
   {
@@ -45,17 +45,17 @@ export const techGroups: TechGroup[] = [
     skills: [
       { label: 'Python', icon: '/icons/python.svg' },
       { label: 'PyTorch', icon: '/icons/pytorch.svg' },
-      { label: 'Computer Vision', fa: 'fa-solid fa-eye' },
+      { label: 'Computer Vision' },
       { label: 'Scikit-Learn', icon: '/icons/scikitlearn.svg' },
     ],
   },
   {
     label: 'Architecture',
     skills: [
-      { label: 'Clean Architecture', fa: 'fa-solid fa-sitemap' },
-      { label: 'CQRS', fa: 'fa-solid fa-arrows-split-up-and-left' },
-      { label: 'SOLID', fa: 'fa-solid fa-cubes' },
-      { label: 'Microservices', fa: 'fa-solid fa-network-wired' },
+      { label: 'Clean Architecture' },
+      { label: 'CQRS' },
+      { label: 'SOLID' },
+      { label: 'Microservices' },
     ],
   },
 ]

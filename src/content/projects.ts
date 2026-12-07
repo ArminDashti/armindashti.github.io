@@ -33,7 +33,7 @@ export const projects: Project[] = [
     ],
     skills: [
       { label: 'Go', icon: '/icons/go.svg' },
-      { label: 'PostgreSQL', fa: 'fa-solid fa-database' },
+      { label: 'PostgreSQL' },
       { label: 'Docker', icon: '/icons/docker.svg' },
     ],
   },
@@ -73,8 +73,8 @@ export const projects: Project[] = [
     skills: [
       { label: 'Rust', icon: '/icons/rust.svg' },
       { label: 'TypeScript', icon: '/icons/typescript.svg' },
-      { label: 'React', fa: 'fa-brands fa-react' },
-      { label: 'SQLite', fa: 'fa-solid fa-database' },
+      { label: 'React' },
+      { label: 'SQLite' },
     ],
   },
   {
@@ -84,8 +84,8 @@ export const projects: Project[] = [
     links: [{ href: 'https://github.com/ArminDashti/parkiroid', label: 'github.com/ArminDashti/parkiroid' }],
     skills: [
       { label: 'Kotlin', icon: '/icons/kotlin.svg' },
-      { label: 'Android', fa: 'fa-brands fa-android' },
-      { label: 'NCNN / CV', fa: 'fa-solid fa-eye' },
+      { label: 'Android' },
+      { label: 'NCNN / CV' },
     ],
   },
 ]
