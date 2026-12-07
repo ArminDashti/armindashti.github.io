@@ -1,5 +1,7 @@
-export type SkillChip =
-  | { label: string; icon?: string; fa?: string }
+export type SkillChip = {
+  label: string
+  icon?: string
+}
 
 export type Job = {
   role: string
@@ -79,11 +81,11 @@ export const jobs: Job[] = [
       },
     ],
     skills: [
-      { label: 'Computer Vision', fa: 'fa-solid fa-eye' },
+      { label: 'Computer Vision' },
       { label: 'Python', icon: '/icons/python.svg' },
       { label: 'PyTorch', icon: '/icons/pytorch.svg' },
       { label: 'OpenCV', icon: '/icons/opencv.svg' },
-      { label: 'YOLO', fa: 'fa-solid fa-car' },
+      { label: 'YOLO' },
       { label: 'NumPy', icon: '/icons/numpy.svg' },
       { label: 'Pandas', icon: '/icons/pandas.svg' },
       { label: 'Scikit-Learn', icon: '/icons/scikitlearn.svg' },
@@ -117,7 +119,7 @@ export const jobs: Job[] = [
       { label: 'Python', icon: '/icons/python.svg' },
       { label: 'Scikit-Learn', icon: '/icons/scikitlearn.svg' },
       { label: 'TensorFlow', icon: '/icons/tensorflow.svg' },
-      { label: 'Computer Vision', fa: 'fa-solid fa-eye' },
+      { label: 'Computer Vision' },
       { label: 'PyTorch', icon: '/icons/pytorch.svg' },
       { label: 'OpenCV', icon: '/icons/opencv.svg' },
       { label: 'NumPy', icon: '/icons/numpy.svg' },
@@ -151,7 +153,7 @@ export const jobs: Job[] = [
     skills: [
       { label: 'VB.NET', icon: '/icons/dotnet.svg' },
       { label: 'SQL Server', icon: '/icons/microsoftsqlserver.svg' },
-      { label: 'Windows Forms', fa: 'fa-solid fa-window-maximize' },
+      { label: 'Windows Forms' },
     ],
   },
 ]
