@@ -34,7 +34,7 @@ npm run lint     # oxlint
 src/
   components/layout/   SiteNav, SiteFooter, PageShell
   components/ui/       Button
-  components/          SkillChips, ThemeLogo
+  components/          SkillChips, ThemeLogo, CommandPalette
   content/             profile, jobs, projects, tech data
   pages/               one component per route
   lib/                 cn() and usePageMeta()
@@ -48,9 +48,10 @@ design-system/armin-portfolio/MASTER.md
 
 ## Design
 
-Dark, Cursor-inspired editor aesthetic: near-black surfaces, a single orange accent, JetBrains
-Mono for display and labels, IBM Plex Sans for body text. Tokens live in `src/index.css`; the
-system is documented in [`design-system/armin-portfolio/MASTER.md`](design-system/armin-portfolio/MASTER.md).
+Terminal-native editorial: near-black dotted grid, sharp hairline surfaces, one orange accent,
+JetBrains Mono for display and labels, IBM Plex Sans for body text, a command palette, and an
+editor-style status-bar footer. Tokens live in `src/index.css`; the system is documented in
+[`design-system/armin-portfolio/MASTER.md`](design-system/armin-portfolio/MASTER.md).
 
 ## SEO and deploy
 
@@ -58,3 +59,10 @@ system is documented in [`design-system/armin-portfolio/MASTER.md`](design-syste
 - Canonical URL, Open Graph, Twitter Card, JSON-LD (`Person`, `ProfilePage`, `WebSite`)
 - `robots.txt`, `sitemap.xml`, and an SPA fallback in `404.html`
 - `.github/workflows/deploy-pages.yml` builds and publishes `dist/` to GitHub Pages
+
+## Navigation
+
+- Numbered primary nav with an animated active underline
+- `Ctrl/⌘ K` command palette for page jumps, external links, copy email, and printing the CV
+- `/who-am-i` follows the About Me standard: three bio beats, interests, obfuscated contact, and
+  the two closing quotes

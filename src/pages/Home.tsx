@@ -45,10 +45,10 @@ export function Home() {
   })
 
   return (
-    <div className="space-y-20 sm:space-y-28">
-      <section className="grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)] lg:items-end">
+    <div className="page">
+      <section className="hero" aria-labelledby="hero-title">
         <div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <div className="hero__meta">
             <span className="status">
               <span className="status__dot" aria-hidden="true" />
               Currently at Daroupakhsh
@@ -56,22 +56,20 @@ export function Home() {
             <span className="label">{profile.location} · UTC+3:30</span>
           </div>
 
-          <p className="label label--accent mt-9">Software engineer / AI engineer</p>
-          <h1
-            className="display mt-3"
-            style={{ fontSize: 'clamp(3.2rem, 9vw, 6.5rem)' }}
-          >
-            Armin{" "}
+          <p className="kicker mt-8">Software engineer / AI engineer</p>
+          <h1 id="hero-title" className="display hero__title">
+            Armin
             <br />
-            Dashti<span className="accent-dot">.</span>
+            Dashti
+            <span className="caret" aria-hidden="true" />
           </h1>
 
-          <p className="measure mt-7 text-lg text-[var(--text-soft)] sm:text-xl">
+          <p className="hero__lede measure">
             I build production software with .NET and Vue, and ship AI systems — computer vision,
             data pipelines, and agentic tooling.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-3">
+          <div className="hero__actions">
             <Button asChild size="lg">
               <Link to="/projects">
                 View work <ArrowRight aria-hidden="true" />
@@ -86,41 +84,33 @@ export function Home() {
           </div>
         </div>
 
-        <figure className="m-0 w-full max-w-[340px] justify-self-start lg:justify-self-end">
-          <div className="relative overflow-hidden rounded-[var(--radius)] border border-[var(--border-strong)] bg-[var(--bg-elevated)]">
-            <div
-              className="absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent"
-              aria-hidden="true"
-            />
+        <figure className="portrait justify-self-start lg:justify-self-end">
+          <div className="portrait__frame">
             <img
               src={profile.photo}
               alt={`Portrait of ${profile.name}`}
               width={640}
               height={800}
-              className="aspect-[4/5] w-full object-cover grayscale-[0.15] transition duration-500 hover:grayscale-0"
+              className="portrait__img"
               onError={(event) => {
                 event.currentTarget.onerror = null
                 event.currentTarget.src = profile.photoFallback
               }}
             />
-            <div className="flex items-center justify-between border-t border-[var(--border)] px-3 py-2">
-              <span className="label">Portrait</span>
-              <span className="label label--accent">Tehran, IR</span>
-            </div>
           </div>
-          <figcaption className="mt-2 flex items-center justify-between">
-            <span className="label">Vibe coder</span>
-            <span className="label">EST. 2017</span>
+          <figcaption className="portrait__meta">
+            <span>Portrait</span>
+            <em>Tehran, IR</em>
           </figcaption>
         </figure>
       </section>
 
       <section aria-label="Career at a glance">
-        <dl className="stat-grid m-0">
+        <dl className="stat-grid">
           {stats.map((stat) => (
             <div key={stat.label} className="stat">
               <dt className="stat__label">{stat.label}</dt>
-              <dd className="stat__value m-0">
+              <dd className="stat__value">
                 {stat.value}
                 <em> {stat.unit}</em>
               </dd>
@@ -129,89 +119,78 @@ export function Home() {
         </dl>
       </section>
 
-      <section aria-labelledby="focus-heading">
-        <div className="rule-heading">
-          <div>
-            <p className="label label--accent">How I work</p>
-            <h2 id="focus-heading" className="heading mt-2 text-2xl sm:text-3xl">
-              Three things I care about
-            </h2>
-          </div>
+      <section className="section" aria-labelledby="focus-heading">
+        <div className="section__head">
+          <h2 id="focus-heading" className="section__title">
+            <span className="index-num">01</span> How I work
+          </h2>
+          <span className="label">Three things I care about</span>
         </div>
-        <div className="mt-8 grid gap-8 sm:grid-cols-3">
+        <ul className="row-list">
           {focus.map((item) => (
-            <article key={item.index}>
-              <p className="font-[family-name:var(--font-display)] text-xs text-[var(--accent)]">
-                / {item.index}
-              </p>
-              <h3 className="heading mt-3 text-lg">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--text-soft)]">{item.body}</p>
-            </article>
+            <li key={item.index} className="row">
+              <span className="row__index">/{item.index}</span>
+              <h3 className="row__title">{item.title}</h3>
+              <p className="row__body">{item.body}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      <section aria-labelledby="featured-heading">
-        <div className="rule-heading">
-          <div>
-            <p className="label label--accent">Selected work</p>
-            <h2 id="featured-heading" className="heading mt-2 text-2xl sm:text-3xl">
-              Things I&apos;ve shipped
-            </h2>
-          </div>
-          <Link
-            to="/projects"
-            className="inline-flex items-center gap-1.5 font-[family-name:var(--font-display)] text-xs font-semibold text-[var(--text-soft)] no-underline hover:text-[var(--accent-soft)]"
-          >
-            All projects <ArrowRight className="size-3.5" aria-hidden="true" />
+      <section className="section" aria-labelledby="featured-heading">
+        <div className="section__head">
+          <h2 id="featured-heading" className="section__title">
+            <span className="index-num">02</span> Selected work
+          </h2>
+          <Link to="/projects" className="link-arrow">
+            All projects <ArrowRight aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <ul className="m-0 list-none border-t border-[var(--border)] p-0">
           {featured.map((project, index) => (
-            <a
-              key={project.name}
-              href={project.links[0].href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group panel flex flex-col p-5 no-underline transition duration-200 hover:-translate-y-1 hover:border-[var(--accent)]"
-            >
-              <div className="flex items-start justify-between">
-                <span className="index-num">/{String(index + 1).padStart(2, '0')}</span>
+            <li key={project.name}>
+              <a
+                href={project.links[0].href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group grid gap-3 border-b border-[var(--border)] py-6 no-underline transition-colors hover:bg-[var(--bg-elevated)] sm:grid-cols-[3.5rem_minmax(0,1fr)_auto] sm:items-start sm:px-3"
+              >
+                <span className="row__index">/{String(index + 1).padStart(2, '0')}</span>
+                <div className="min-w-0">
+                  <h3 className="heading text-xl transition-colors group-hover:text-[var(--accent-soft)]">
+                    {project.name}
+                  </h3>
+                  <p className="mt-1.5 max-w-[62ch] text-sm leading-relaxed text-[var(--text-soft)]">
+                    {project.description}
+                  </p>
+                  <SkillChips
+                    skills={project.skills.slice(0, 3)}
+                    label={`${project.name} technologies`}
+                    className="mt-3"
+                  />
+                </div>
                 <ArrowUpRight
-                  className="size-4 text-[var(--text-muted)] transition group-hover:text-[var(--accent)]"
+                  className="mt-1 hidden size-4 text-[var(--text-muted)] transition group-hover:text-[var(--accent)] sm:block"
                   aria-hidden="true"
                 />
-              </div>
-              <h3 className="heading mt-6 text-xl">{project.name}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--text-soft)]">
-                {project.description}
-              </p>
-              <div className="mt-auto pt-5">
-                <SkillChips skills={project.skills.slice(0, 3)} label={`${project.name} technologies`} />
-              </div>
-            </a>
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      <section aria-labelledby="stack-heading">
-        <div className="rule-heading">
-          <div>
-            <p className="label label--accent">Toolkit</p>
-            <h2 id="stack-heading" className="heading mt-2 text-2xl sm:text-3xl">
-              What I build with
-            </h2>
-          </div>
-          <Link
-            to="/cv"
-            className="inline-flex items-center gap-1.5 font-[family-name:var(--font-display)] text-xs font-semibold text-[var(--text-soft)] no-underline hover:text-[var(--accent-soft)]"
-          >
-            Full stack <ArrowRight className="size-3.5" aria-hidden="true" />
+      <section className="section" aria-labelledby="stack-heading">
+        <div className="section__head">
+          <h2 id="stack-heading" className="section__title">
+            <span className="index-num">03</span> Toolkit
+          </h2>
+          <Link to="/cv" className="link-arrow">
+            Full stack <ArrowRight aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
+        <div className="grid gap-x-10 gap-y-7 sm:grid-cols-2">
           {techGroups.slice(0, 4).map((group) => (
             <div key={group.label}>
               <h3 className="label mb-2.5">{group.label}</h3>
@@ -221,32 +200,21 @@ export function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="cta-heading" className="relative overflow-hidden rounded-[var(--radius)] border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-7 sm:p-12">
-        <div
-          className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(245,78,0,0.18), transparent 70%)' }}
-          aria-hidden="true"
-        />
-        <p className="label label--accent">Next</p>
-        <h2 id="cta-heading" className="display mt-3 text-4xl sm:text-5xl">
+      <section className="cta" aria-labelledby="cta-heading">
+        <p className="kicker">Next</p>
+        <h2 id="cta-heading" className="display cta__title">
           Have something to build?
         </h2>
         <p className="measure mt-4 text-[var(--text-soft)]">
           For software and AI engineering work — full-time, contract, or an interesting side project
           — email is the fastest way to reach me.
         </p>
-        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <a
-            href={`mailto:${profile.email}`}
-            className="font-[family-name:var(--font-display)] text-base font-semibold text-[var(--text)] no-underline hover:text-[var(--accent-soft)]"
-          >
+        <div className="cta__actions">
+          <a href={`mailto:${profile.email}`} className="cta__email">
             {profile.email}
           </a>
-          <Link
-            to="/contact"
-            className="font-[family-name:var(--font-display)] text-xs font-semibold text-[var(--accent)] no-underline hover:text-[var(--accent-soft)]"
-          >
-            All channels →
+          <Link to="/contact" className="link-arrow">
+            All channels <ArrowRight aria-hidden="true" />
           </Link>
         </div>
       </section>

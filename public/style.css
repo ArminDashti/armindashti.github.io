@@ -1,14 +1,21 @@
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
 
 :root {
-  --bg: #080808;
+  color-scheme: dark;
+  --bg: #0a0a09;
   --elevated: #101010;
-  --text: #f2f1ec;
-  --soft: #a6a5a0;
-  --muted: #6d6d68;
+  --hover: #161615;
+  --text: #ecebe4;
+  --soft: #a3a29a;
+  --muted: #8a8981;
+  --faint: #85847c;
   --accent: #f54e00;
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.18);
+  --ok: #3ddc84;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --radius: 2px;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 *,
@@ -19,67 +26,89 @@
 
 html {
   color-scheme: dark;
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-family: var(--sans);
   color: var(--text);
-  line-height: 1.65;
+  line-height: 1.6;
   background-color: var(--bg);
-  background-image:
-    radial-gradient(ellipse 70% 46% at 8% -8%, rgba(245, 78, 0, 0.13), transparent 60%),
-    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
-  background-size: auto, 72px 72px, 72px 72px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 26px 26px;
+  background-position: -13px -13px;
   -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(52% 38% at 14% -6%, rgba(245, 78, 0, 0.1), transparent 68%);
 }
 
 a {
   color: inherit;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.22em;
 }
 
 a:hover {
   color: var(--accent);
 }
 
+::selection {
+  background: var(--accent);
+  color: #160800;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .page {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  max-width: 760px;
+  max-width: 780px;
   margin: 0 auto;
-  padding: 2rem clamp(1.25rem, 4vw, 2.75rem) 4rem;
+  padding: 1.75rem clamp(1.25rem, 4vw, 3rem) 4rem;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  font-family: "JetBrains Mono", monospace;
-  font-weight: 700;
+  gap: 0.65rem;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  font-weight: 600;
   text-decoration: none;
 }
 
 .brand__mark {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border: 1px solid var(--border-strong);
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: var(--elevated);
-  color: var(--accent);
-  font-size: 0.72rem;
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 
-.brand__name {
-  font-size: 0.95rem;
+.brand__mark b {
+  color: var(--accent);
 }
 
 .brand__name span {
   color: var(--muted);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .hero {
@@ -89,22 +118,32 @@ a:hover {
 }
 
 .kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   margin: 0;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.68rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--muted);
+}
+
+.kicker::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: var(--accent);
 }
 
 .hero__name {
-  margin: 0.75rem 0 0;
-  font-family: "JetBrains Mono", monospace;
+  margin: 1rem 0 0;
+  font-family: var(--mono);
   font-size: clamp(2.75rem, 9vw, 5rem);
   font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 0.98;
+  letter-spacing: -0.045em;
+  line-height: 0.94;
 }
 
 .hero__name span {
@@ -113,9 +152,9 @@ a:hover {
 
 .hero__headline {
   margin: 1.25rem 0 0;
-  max-width: 44ch;
+  max-width: 46ch;
   color: var(--soft);
-  font-size: 1.1rem;
+  font-size: 1.05rem;
 }
 
 .status {
@@ -123,12 +162,12 @@ a:hover {
   align-items: center;
   gap: 0.5rem;
   margin-top: 2rem;
-  padding: 0.35rem 0.7rem;
+  padding: 0.3rem 0.65rem 0.3rem 0.55rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--soft);
 }
@@ -138,7 +177,8 @@ a:hover {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--ok);
+  box-shadow: 0 0 0 3px rgba(61, 220, 132, 0.14);
 }
 
 .back {
@@ -146,14 +186,14 @@ a:hover {
   align-items: center;
   gap: 0.5rem;
   margin-top: 2.5rem;
-  padding: 0.7rem 1rem;
+  padding: 0.6rem 0.9rem;
   border: 1px solid var(--border-strong);
-  border-radius: 6px;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.8rem;
+  border-radius: var(--radius);
+  font-family: var(--mono);
+  font-size: 0.76rem;
   font-weight: 600;
   text-decoration: none;
-  transition: border-color 160ms ease, background-color 160ms ease;
+  transition: border-color 140ms ease, background-color 140ms ease;
 }
 
 .back:hover {
@@ -166,9 +206,19 @@ a:hover {
   margin-top: 4rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--border);
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.7rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
 }

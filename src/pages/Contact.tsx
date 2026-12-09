@@ -61,29 +61,24 @@ export function Contact() {
   }
 
   return (
-    <div className="space-y-14">
-      <header>
-        <p className="label label--accent">05 / Contact</p>
-        <div className="mt-3 grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end">
-          <h1 className="display" style={{ fontSize: 'clamp(2.75rem, 6.5vw, 5rem)' }}>
+    <div className="page">
+      <header className="page-head">
+        <div>
+          <p className="kicker">05 / Contact</p>
+          <h1 className="display page-head__title mt-4">
             Let&apos;s talk<span className="accent-dot">.</span>
           </h1>
-          <p className="measure text-[var(--text-soft)] lg:pb-2">
-            For software and AI engineering work, contract projects, or conversations about agentic
-            tooling. Email is the fastest way to reach me.
-          </p>
         </div>
+        <p className="measure text-[var(--text-soft)] lg:pb-2">
+          For software and AI engineering work, contract projects, or conversations about agentic
+          tooling. Email is the fastest way to reach me.
+        </p>
       </header>
 
       <section aria-labelledby="email-heading">
-        <div className="relative overflow-hidden rounded-[var(--radius)] border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-6 sm:p-10">
-          <div
-            className="pointer-events-none absolute -left-16 -top-20 size-64 rounded-full"
-            style={{ background: 'radial-gradient(circle, rgba(245,78,0,0.16), transparent 70%)' }}
-            aria-hidden="true"
-          />
-          <div className="relative flex flex-wrap items-center justify-between gap-3">
-            <p id="email-heading" className="label">
+        <div className="cta">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p id="email-heading" className="kicker">
               Email
             </p>
             <span className="status">
@@ -92,14 +87,17 @@ export function Contact() {
             </span>
           </div>
 
+          <p className="mono mt-6 text-xs text-[var(--text-muted)]">
+            <span className="prompt">$</span> mail --to armin
+          </p>
           <a
             href={`mailto:${profile.email}`}
-            className="relative mt-5 inline-block break-all font-[family-name:var(--font-display)] text-xl font-bold tracking-tight text-[var(--text)] no-underline hover:text-[var(--accent-soft)] sm:text-3xl md:text-4xl"
+            className="mt-2 inline-block break-all font-[family-name:var(--font-display)] text-xl font-bold tracking-tight text-[var(--text)] no-underline transition-colors hover:text-[var(--accent-soft)] sm:text-3xl md:text-4xl"
           >
             {profile.email}
           </a>
 
-          <div className="relative mt-6 flex flex-wrap items-center gap-4">
+          <div className="mt-6 flex flex-wrap items-center gap-4">
             <button
               type="button"
               onClick={copyEmail}
@@ -122,15 +120,15 @@ export function Contact() {
         </div>
       </section>
 
-      <section aria-labelledby="channels-heading">
-        <div className="rule-heading">
-          <h2 id="channels-heading" className="label">
-            Other channels
+      <section className="section" aria-labelledby="channels-heading">
+        <div className="section__head">
+          <h2 id="channels-heading" className="section__title">
+            <span className="index-num">01</span> Other channels
           </h2>
           <span className="label">Direct</span>
         </div>
 
-        <ul className="mt-6 grid list-none gap-3 p-0 sm:grid-cols-2">
+        <ul className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2">
           {channels.map((channel) => {
             const Icon = channel.icon
             const content = (

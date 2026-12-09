@@ -1,5 +1,3 @@
-import { Link } from 'react-router-dom'
-
 import { profile } from '@/content/profile'
 
 const year = new Date().getFullYear()
@@ -8,19 +6,30 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="shell site-footer__inner">
-        <div>
-          <Link to="/" className="brand" aria-label="Armin Dashti — home">
-            <span className="brand__mark" aria-hidden="true">
-              AD
-            </span>
-            <span className="brand__name">Armin Dashti</span>
-          </Link>
-          <p className="site-footer__meta" style={{ marginTop: '0.6rem' }}>
-            <span>© {year} Armin Dashti</span>
-            <span>{profile.location}</span>
-            <span>Built with React &amp; Vite</span>
-          </p>
-        </div>
+        <p className="statusbar">
+          <span className="statusbar__item">
+            <span className="statusbar__dot" aria-hidden="true" />
+            main
+          </span>
+          <span className="statusbar__sep" aria-hidden="true">
+            ·
+          </span>
+          <span className="statusbar__item">© {year} Armin Dashti</span>
+          <span className="statusbar__sep" aria-hidden="true">
+            ·
+          </span>
+          <span className="statusbar__item">
+            {profile.location} · UTC+3:30
+          </span>
+          <span className="statusbar__sep" aria-hidden="true">
+            ·
+          </span>
+          <span className="statusbar__item">react / vite</span>
+          <span className="statusbar__sep" aria-hidden="true">
+            ·
+          </span>
+          <span className="statusbar__item">UTF-8 · LF</span>
+        </p>
 
         <nav className="site-footer__links" aria-label="Elsewhere">
           <a href={`mailto:${profile.email}`}>Email</a>

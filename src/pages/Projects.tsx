@@ -13,17 +13,12 @@ export function Projects() {
   })
 
   return (
-    <div className="space-y-14">
-      <header className="grid gap-6 border-b border-[var(--border)] pb-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end">
+    <div className="page">
+      <header className="page-head">
         <div>
-          <p className="label label--accent">02 / Work</p>
-          <h1
-            className="display mt-3"
-            style={{ fontSize: 'clamp(2.75rem, 6.5vw, 5rem)' }}
-          >
-            Selected{" "}
-            <br />
-            work<span className="accent-dot">.</span>
+          <p className="kicker">02 / Work</p>
+          <h1 className="display page-head__title mt-4">
+            Selected work<span className="accent-dot">.</span>
           </h1>
         </div>
         <p className="measure text-[var(--text-soft)] lg:pb-2">
@@ -32,52 +27,52 @@ export function Projects() {
         </p>
       </header>
 
-      <section aria-labelledby="projects-list">
-        <div className="rule-heading">
-          <h2 id="projects-list" className="label">
-            {projects.length} repositories
+      <section className="section" aria-labelledby="projects-list">
+        <div className="section__head">
+          <h2 id="projects-list" className="section__title">
+            <span className="index-num">01</span> Repositories
           </h2>
-          <span className="label">GitHub / ArminDashti</span>
+          <span className="label">
+            {projects.length} public · GitHub / ArminDashti
+          </span>
         </div>
 
-        <ul className="mt-6 grid list-none gap-4 p-0 md:grid-cols-2">
+        <ul className="card-grid">
           {projects.map((project, index) => (
-            <li key={project.name} className="flex">
-              <article className="group panel flex w-full flex-col p-6 transition duration-200 hover:-translate-y-1 hover:border-[var(--accent)]">
-                <div className="flex items-start justify-between gap-4">
+            <li key={project.name}>
+              <article className="card">
+                <div className="card__top">
                   <span className="index-num">/{String(index + 1).padStart(2, '0')}</span>
                   <a
                     href={project.links[0].href}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Open ${project.name} on GitHub`}
-                    className="inline-flex size-9 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border)] text-[var(--text-muted)] no-underline transition group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]"
+                    className="card__arrow"
                   >
                     <ArrowUpRight className="size-4" aria-hidden="true" />
                   </a>
                 </div>
 
-                <h3 className="heading mt-5 text-2xl">{project.name}</h3>
-                <p className="mt-2.5 text-[0.95rem] leading-relaxed text-[var(--text-soft)]">
-                  {project.description}
-                </p>
+                <h3 className="card__title">{project.name}</h3>
+                <p className="card__desc">{project.description}</p>
 
-                <div className="mt-5 space-y-1.5">
+                <div className="card__links">
                   {project.links.map((link) => (
                     <a
                       key={link.href}
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 font-[family-name:var(--font-display)] text-xs text-[var(--text-muted)] no-underline transition hover:text-[var(--accent-soft)]"
+                      className="card__link"
                     >
-                      <Github className="size-3.5 shrink-0" aria-hidden="true" />
-                      <span className="truncate">{link.label.replace('github.com/ArminDashti/', '')}</span>
+                      <Github aria-hidden="true" />
+                      <span>{link.label.replace('github.com/ArminDashti/', '')}</span>
                     </a>
                   ))}
                 </div>
 
-                <div className="mt-auto pt-6">
+                <div className="card__foot">
                   <SkillChips skills={project.skills} label={`${project.name} technologies`} />
                 </div>
               </article>
@@ -86,7 +81,7 @@ export function Projects() {
         </ul>
       </section>
 
-      <section className="panel flex flex-col items-start justify-between gap-5 p-7 sm:flex-row sm:items-center">
+      <section className="callout">
         <div>
           <p className="label">More to see</p>
           <p className="mt-1.5 text-[var(--text-soft)]">
