@@ -1,14 +1,23 @@
 import { useState } from 'react'
-import { ArrowUpRight, Check, Copy, Github, Linkedin, MapPin, Phone } from 'lucide-react'
+import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MapPin, Phone } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 
 import { profile } from '@/content/profile'
 import { usePageMeta } from '@/lib/usePageMeta'
 
-const channels = [
+type Channel = {
+  label: string
+  value: string
+  href?: string
+  icon?: LucideIcon
+  iconSrc?: string
+  meta: string
+}
+
+const channels: Channel[] = [
   {
     label: 'Location',
     value: profile.location,
-    href: undefined as string | undefined,
     icon: MapPin,
     meta: 'On-site · hybrid · remote',
   },
@@ -37,17 +46,24 @@ const channels = [
     label: 'Cursor',
     value: 'cursor.com/@armindashti',
     href: profile.links.cursor,
-    icon: undefined,
+    iconSrc: '/icons/cursor.svg',
     meta: 'AI-assisted workflow',
   },
-] as const
+  {
+    label: 'X',
+    value: 'x.com/armin_dashti',
+    href: profile.links.x,
+    iconSrc: '/icons/x.svg',
+    meta: 'Posts and updates',
+  },
+]
 
 export function Contact() {
   const [copied, setCopied] = useState(false)
 
   usePageMeta({
     title: 'Contact',
-    description: `Contact Armin Dashti — ${profile.location}. Email, phone, LinkedIn, GitHub, and Cursor.`,
+    description: `Contact Armin Dashti — ${profile.location}. Email, phone, LinkedIn, GitHub, Cursor, and X.`,
   })
 
   async function copyEmail() {
@@ -76,7 +92,8 @@ export function Contact() {
       <section aria-labelledby="email-heading">
         <div className="cta">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p id="email-heading" className="kicker">
+            <p id="email-heading" className="kicker inline-flex items-center gap-2">
+              <Mail className="size-4" aria-hidden="true" />
               Email
             </p>
             <span className="status">
@@ -131,9 +148,9 @@ export function Contact() {
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg-hover)] text-[var(--accent)]">
                   {Icon ? (
                     <Icon className="size-4" aria-hidden="true" />
-                  ) : (
-                    <img src="/icons/cursor.svg" alt="" width={16} height={16} />
-                  )}
+                  ) : channel.iconSrc ? (
+                    <img src={channel.iconSrc} alt="" width={16} height={16} />
+                  ) : null}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="label block">{channel.label}</span>

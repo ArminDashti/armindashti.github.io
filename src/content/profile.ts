@@ -19,6 +19,7 @@ export const profile = {
     linkedin: 'https://www.linkedin.com/in/armin-dashti-058239a1/',
     github: 'https://github.com/armindashti',
     cursor: 'https://cursor.com/@armindashti',
+    x: 'https://x.com/armin_dashti',
     githubOrg: 'https://github.com/ArminDashti',
   },
   knowsAbout: [

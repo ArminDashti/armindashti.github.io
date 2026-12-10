@@ -45,7 +45,7 @@ Primary buttons are `--accent` fill with `--accent-ink` text. Muted/faint text s
 - Max width `--page-max: 1080px`; page padding `clamp(1.25rem, 4vw, 2.5rem)`
 - Radius: 16px cards/panels, 10px small controls, pill buttons/chips/nav active state
 - Header: 64px sticky bar, plain name + text links, simple mobile dropdown (no command palette)
-- Footer: one line — copyright + location, plus Email/GitHub/LinkedIn/Cursor links
+- Footer: one line — copyright + location, plus icon + Email/GitHub/LinkedIn/Cursor/X links
 - Home is deliberately simple: a short personal introduction (name, two-sentence intro, portrait, two links) and nothing else; the full About page is `/who-am-i`
 - Other pages keep their content/routes, restyled flat: project cards, CV timeline, fact list, contact rows
 
