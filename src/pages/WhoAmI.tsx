@@ -37,10 +37,8 @@ export function WhoAmI() {
     <div className="page">
       <header className="page-head">
         <div>
-          <p className="kicker">04 / About</p>
-          <h1 className="display page-head__title mt-4">
-            About Me<span className="accent-dot">.</span>
-          </h1>
+          <p className="kicker">About</p>
+          <h1 className="display page-head__title mt-4">About Me</h1>
           <p className="mt-4 font-[family-name:var(--font-display)] text-sm text-[var(--text-soft)]">
             Armin Dashti — vibe coder, conductor of craft.
           </p>
@@ -160,15 +158,14 @@ export function WhoAmI() {
       <section className="section" aria-labelledby="expertise-heading">
         <div className="section__head">
           <h2 id="expertise-heading" className="section__title">
-            <span className="index-num">01</span> Areas of expertise
+            Areas of expertise
           </h2>
           <span className="label">{profile.knowsAbout.length} areas</span>
         </div>
 
         <ul className="expertise-grid">
-          {profile.knowsAbout.map((area, index) => (
+          {profile.knowsAbout.map((area) => (
             <li key={area} className="expertise">
-              <span className="index-num">/{String(index + 1).padStart(2, '0')}</span>
               <strong>{area}</strong>
             </li>
           ))}

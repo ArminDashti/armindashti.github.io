@@ -6,29 +6,8 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="shell site-footer__inner">
-        <p className="statusbar">
-          <span className="statusbar__item">
-            <span className="statusbar__dot" aria-hidden="true" />
-            main
-          </span>
-          <span className="statusbar__sep" aria-hidden="true">
-            ·
-          </span>
-          <span className="statusbar__item">© {year} Armin Dashti</span>
-          <span className="statusbar__sep" aria-hidden="true">
-            ·
-          </span>
-          <span className="statusbar__item">
-            {profile.location} · UTC+3:30
-          </span>
-          <span className="statusbar__sep" aria-hidden="true">
-            ·
-          </span>
-          <span className="statusbar__item">react / vite</span>
-          <span className="statusbar__sep" aria-hidden="true">
-            ·
-          </span>
-          <span className="statusbar__item">UTF-8 · LF</span>
+        <p className="m-0">
+          © {year} Armin Dashti · {profile.location}
         </p>
 
         <nav className="site-footer__links" aria-label="Elsewhere">
@@ -42,7 +21,6 @@ export function SiteFooter() {
           <a href={profile.links.cursor} target="_blank" rel="noopener noreferrer">
             Cursor
           </a>
-          <a href="#top">Back to top ↑</a>
         </nav>
       </div>
     </footer>

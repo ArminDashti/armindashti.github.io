@@ -19,10 +19,8 @@ export function Cv() {
     <div className="page">
       <header className="page-head">
         <div>
-          <p className="kicker">03 / CV</p>
-          <h1 className="display page-head__title mt-4">
-            Experience<span className="accent-dot">.</span>
-          </h1>
+          <p className="kicker">CV</p>
+          <h1 className="display page-head__title mt-4">Experience</h1>
           <p className="measure mt-5 text-[var(--text-soft)]">
             {profile.experienceSummary} across software engineering and applied AI — from industrial
             business systems to production computer vision.
@@ -60,7 +58,7 @@ export function Cv() {
       <section className="section" aria-labelledby="roles-heading">
         <div className="section__head">
           <h2 id="roles-heading" className="section__title">
-            <span className="index-num">01</span> Professional experience
+            Professional experience
           </h2>
           <span className="label">Newest first</span>
         </div>
@@ -125,7 +123,7 @@ export function Cv() {
       <section className="section" aria-labelledby="tech-heading">
         <div className="section__head">
           <h2 id="tech-heading" className="section__title">
-            <span className="index-num">02</span> Technologies
+            Technologies
           </h2>
           <span className="label">{techGroups.length} groups</span>
         </div>
@@ -148,7 +146,7 @@ export function Cv() {
       <section className="section" aria-labelledby="education-heading">
         <div className="section__head">
           <h2 id="education-heading" className="section__title">
-            <span className="index-num">03</span> Education
+            Education
           </h2>
         </div>
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">

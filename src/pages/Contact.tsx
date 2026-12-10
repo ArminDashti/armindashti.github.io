@@ -64,10 +64,8 @@ export function Contact() {
     <div className="page">
       <header className="page-head">
         <div>
-          <p className="kicker">05 / Contact</p>
-          <h1 className="display page-head__title mt-4">
-            Let&apos;s talk<span className="accent-dot">.</span>
-          </h1>
+          <p className="kicker">Contact</p>
+          <h1 className="display page-head__title mt-4">Let&apos;s talk</h1>
         </div>
         <p className="measure text-[var(--text-soft)] lg:pb-2">
           For software and AI engineering work, contract projects, or conversations about agentic
@@ -87,9 +85,6 @@ export function Contact() {
             </span>
           </div>
 
-          <p className="mono mt-6 text-xs text-[var(--text-muted)]">
-            <span className="prompt">$</span> mail --to armin
-          </p>
           <a
             href={`mailto:${profile.email}`}
             className="mt-2 inline-block break-all font-[family-name:var(--font-display)] text-xl font-bold tracking-tight text-[var(--text)] no-underline transition-colors hover:text-[var(--accent-soft)] sm:text-3xl md:text-4xl"
@@ -123,7 +118,7 @@ export function Contact() {
       <section className="section" aria-labelledby="channels-heading">
         <div className="section__head">
           <h2 id="channels-heading" className="section__title">
-            <span className="index-num">01</span> Other channels
+            Other channels
           </h2>
           <span className="label">Direct</span>
         </div>

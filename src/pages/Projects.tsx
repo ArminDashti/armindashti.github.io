@@ -16,10 +16,8 @@ export function Projects() {
     <div className="page">
       <header className="page-head">
         <div>
-          <p className="kicker">02 / Work</p>
-          <h1 className="display page-head__title mt-4">
-            Selected work<span className="accent-dot">.</span>
-          </h1>
+          <p className="kicker">Work</p>
+          <h1 className="display page-head__title mt-4">Selected work</h1>
         </div>
         <p className="measure text-[var(--text-soft)] lg:pb-2">
           Public repositories, side projects, and experiments. Mostly full-stack tools with a
@@ -30,7 +28,7 @@ export function Projects() {
       <section className="section" aria-labelledby="projects-list">
         <div className="section__head">
           <h2 id="projects-list" className="section__title">
-            <span className="index-num">01</span> Repositories
+            Repositories
           </h2>
           <span className="label">
             {projects.length} public · GitHub / ArminDashti
@@ -38,11 +36,10 @@ export function Projects() {
         </div>
 
         <ul className="card-grid">
-          {projects.map((project, index) => (
+          {projects.map((project) => (
             <li key={project.name}>
               <article className="card">
                 <div className="card__top">
-                  <span className="index-num">/{String(index + 1).padStart(2, '0')}</span>
                   <a
                     href={project.links[0].href}
                     target="_blank"
