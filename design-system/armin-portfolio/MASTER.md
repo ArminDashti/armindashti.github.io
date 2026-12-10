@@ -46,13 +46,12 @@ Primary buttons are `--accent` fill with `--accent-ink` text. Muted/faint text s
 - Radius: 16px cards/panels, 10px small controls, pill buttons/chips/nav active state
 - Header: 64px sticky bar, plain name + text links, simple mobile dropdown (no command palette)
 - Footer: one line — copyright + location, plus Email/GitHub/LinkedIn/Cursor links
-- Home is deliberately simple: intro + portrait + actions, selected-work list (3 projects), contact panel
+- Home is deliberately simple: a short personal introduction (name, two-sentence intro, portrait, two links) and nothing else; the full About page is `/who-am-i`
 - Other pages keep their content/routes, restyled flat: project cards, CV timeline, fact list, contact rows
 
 ## Components
 
 - `.card` — project card on `--bg-elevated` with hover lift
-- `.work-row` — home selected-work row
 - `.timeline` — CV roles with date column and dash bullets
 - `.chip` — pill skill tag with 13px logo or lucide glyph
 - `.status` — small green-dot current-role line

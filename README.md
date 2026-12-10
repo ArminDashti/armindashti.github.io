@@ -11,10 +11,10 @@ Live: [armindashti.github.io](https://armindashti.github.io)
 
 | Route        | Page                                              |
 | ------------ | ------------------------------------------------- |
-| `/`          | Home — the About page: bio, facts, expertise       |
-| `/who-am-i`  | Redirect to `/` (kept for old links)               |
+| `/`          | Home — short personal introduction                 |
 | `/projects`  | Work — public repositories and side projects       |
 | `/cv`        | CV — experience timeline, technologies, education  |
+| `/who-am-i`  | About — bio, facts, areas of expertise             |
 | `/contact`   | Contact — email, phone, social profiles            |
 | `*`          | Styled 404                                         |
 
@@ -62,6 +62,6 @@ system is documented in
 
 ## Navigation
 
-- Simple primary nav (Home, Work, CV, Contact) with a pill active state; mobile dropdown menu
-- Home (`/`) is the About page itself: three bio beats, facts, interests, obfuscated contact,
-  and the two closing quotes. `/who-am-i` redirects to `/` for old links
+- Simple primary nav (Home, Work, CV, About, Contact) with a pill active state; mobile menu
+- Home (`/`) is a short personal introduction only; the full About page lives at `/who-am-i`
+  with three bio beats, facts, interests, obfuscated contact, and the two closing quotes
