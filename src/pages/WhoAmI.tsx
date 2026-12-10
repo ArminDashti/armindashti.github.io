@@ -11,16 +11,17 @@ const emailHref = `mailto:${EMAIL_USER}@${EMAIL_DOMAIN}`
 
 const facts = [
   { label: 'Base', value: 'Tehran, Iran' },
-  { label: 'Focus', value: 'Software & applied AI' },
+  { label: 'Focus', value: 'AI agents & vibe coding' },
   { label: 'Now', value: 'Software Engineer, Daroupakhsh' },
   { label: 'Education', value: 'B.Sc. IT, Islamic Azad University' },
 ]
 
 const interests = [
-  'cars',
-  'movies',
+  'AI agents',
   'vibe coding',
   'coding',
+  'cars',
+  'movies',
   'politics',
   'military',
   'jet fighters',
@@ -30,7 +31,8 @@ const interests = [
 export function WhoAmI() {
   usePageMeta({
     title: 'About Me',
-    description: `About Armin Dashti — ${profile.jobTitle} based in Tehran. Vibe coder, conductor of craft.`,
+    description:
+      'About Armin Dashti — software engineer in Tehran building production software with AI agents and vibe coding.',
   })
 
   return (
@@ -40,7 +42,7 @@ export function WhoAmI() {
           <p className="kicker">About</p>
           <h1 className="display page-head__title mt-4">About Me</h1>
           <p className="mt-4 font-[family-name:var(--font-display)] text-sm text-[var(--text-soft)]">
-            Armin Dashti — vibe coder, conductor of craft.
+            Armin Dashti — I build software by directing AI agents.
           </p>
         </div>
         <p className="measure text-[var(--text-soft)] lg:pb-2">
@@ -82,24 +84,28 @@ export function WhoAmI() {
             The short version
           </h2>
           <p className="mt-4 font-[family-name:var(--font-display)] text-xl leading-snug tracking-tight text-[var(--text)] sm:text-2xl">
-            I&apos;m Armin Dashti — a software engineer and AI engineer who likes the part where it
-            actually runs.
+            I&apos;m Armin Dashti — a software engineer who builds by directing AI coding agents,
+            then reviewing everything like it matters. Because it has to run.
           </p>
 
           <div className="mt-6 flex flex-col gap-4 text-[var(--text-soft)]">
             <p className="measure m-0 leading-relaxed">
-              Armin Dashti is a software engineer and vibe coder. He shapes intent with clarity and
-              constraint, then lets Cursor&apos;s agents compose the implementation; he reviews,
-              refines, and ships what remains worthy.
+              My day job hasn&apos;t disappeared — it moved up a level. I shape intent with clarity
+              and constraint: the architecture, the rules, the context an agent needs. Cursor,
+              Claude Code, or Codex composes the implementation; I review the diff, run the tests,
+              and ship only what remains worthy.
             </p>
             <p className="measure m-0 leading-relaxed">
               This site was written by AI agents — specifically Cursor — guided by Armin&apos;s
-              intent, then tempered by his review until it was fit to ship.
+              intent, then tempered by his review until fit to ship. That loop — intent, agents,
+              review, ship — is how I build now, from internal platforms to side projects.
             </p>
             <p className="measure m-0 leading-relaxed">
-              He builds practical API and WebUI products, preferring Go services, Vue front ends,
-              and PostgreSQL when he gets to choose the defaults. He watches carefully, plans
-              deliberately, and ships when ready.
+              I also build the tooling around the agents: MCP servers, automation hubs, and
+              workflows that coordinate scripts and agents. Underneath it all is production
+              engineering — .NET, Vue, Go, and PostgreSQL when I get to choose, computer vision
+              when the problem demands it. Agents changed how fast I can build, not the standard
+              it has to meet.
             </p>
           </div>
 
@@ -176,7 +182,8 @@ export function WhoAmI() {
         <div>
           <p className="label">Currently</p>
           <p className="mt-1.5 text-[var(--text-soft)]">
-            Building internal platforms at Daroupakhsh Distribution in Tehran.
+            Building internal platforms — increasingly with agents in the loop — at Daroupakhsh
+            Distribution in Tehran.
           </p>
         </div>
         <a

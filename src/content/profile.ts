@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Armin Dashti',
-  headline: 'Software Engineer & AI Engineer (Vibe coder)',
+  headline: 'Software Engineer building production software with AI agents & vibe coding',
   jobTitle: 'Software Engineer & AI Engineer',
   location: 'Tehran, Iran',
   email: 'arminonline71@gmail.com',
@@ -9,11 +9,11 @@ export const profile = {
   photo: '/images/profile_image.png',
   photoFallback: '/images/armin.png',
   description:
-    'Software Engineer & AI Engineer (Vibe coder) with experience in .NET, Vue.js, computer vision, and AI-assisted development.',
+    'Software Engineer in Tehran building production software with AI coding agents and vibe coding — directing Cursor, Claude Code, and Codex, grounded in .NET, Vue.js, and computer vision.',
   whoAmI: [
-    'I am Armin Dashti — a Software Engineer and AI Engineer (Vibe coder) based in Tehran.',
-    'I build with .NET, Vue.js, computer vision, and AI-assisted development workflows.',
-    'I studied Information Technology at Islamic Azad University and work across product engineering, data pipelines, and agentic tooling.',
+    'I am Armin Dashti — a software engineer in Tehran who builds production software by directing AI coding agents.',
+    'Vibe coding with intent and constraints: agents compose the implementation, I review, test, and ship what stands up.',
+    'Grounded in .NET, Vue.js, and computer vision — and building the MCP and agent tooling around the workflow.',
   ],
   links: {
     linkedin: 'https://www.linkedin.com/in/armin-dashti-058239a1/',
@@ -22,14 +22,14 @@ export const profile = {
     githubOrg: 'https://github.com/ArminDashti',
   },
   knowsAbout: [
-    '.NET',
-    'C#',
-    'Vue.js',
-    'SQL Server',
-    'Computer Vision',
-    'PyTorch',
-    'Python',
+    'AI coding agents',
+    'Vibe coding',
+    'MCP & agent tooling',
     'AI-assisted development',
+    '.NET & C#',
+    'Vue.js',
+    'Computer Vision',
+    'Go & PostgreSQL',
   ],
   education: {
     degree: "Bachelor's in Information Technology",

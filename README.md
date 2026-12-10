@@ -1,6 +1,6 @@
 # armindashti.github.io
 
-Personal site for **Armin Dashti** — Software Engineer & AI Engineer (Vibe coder), Tehran.
+Personal site for **Armin Dashti** — Software Engineer building production software with AI agents and vibe coding, Tehran.
 
 Built with React 19, Vite 6, Tailwind CSS 4, and React Router. Deployed to GitHub Pages by
 GitHub Actions on every push to `main`.
@@ -11,7 +11,7 @@ Live: [armindashti.github.io](https://armindashti.github.io)
 
 | Route        | Page                                              |
 | ------------ | ------------------------------------------------- |
-| `/`          | Home — short personal introduction                 |
+| `/`          | Home — short intro focused on AI agents & vibe coding |
 | `/projects`  | Work — public repositories and side projects       |
 | `/cv`        | CV — experience timeline, technologies, education  |
 | `/who-am-i`  | About — bio, facts, areas of expertise             |
