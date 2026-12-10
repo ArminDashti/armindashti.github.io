@@ -11,10 +11,10 @@ Live: [armindashti.github.io](https://armindashti.github.io)
 
 | Route        | Page                                              |
 | ------------ | ------------------------------------------------- |
-| `/`          | Home — hero, career stats, focus, selected work    |
+| `/`          | Home — the About page: bio, facts, expertise       |
+| `/who-am-i`  | Redirect to `/` (kept for old links)               |
 | `/projects`  | Work — public repositories and side projects       |
 | `/cv`        | CV — experience timeline, technologies, education  |
-| `/who-am-i`  | About — bio, facts, areas of expertise             |
 | `/contact`   | Contact — email, phone, social profiles            |
 | `*`          | Styled 404                                         |
 
@@ -34,7 +34,7 @@ npm run lint     # oxlint
 src/
   components/layout/   SiteNav, SiteFooter, PageShell
   components/ui/       Button
-  components/          SkillChips, ThemeLogo, CommandPalette
+  components/          SkillChips, ThemeLogo
   content/             profile, jobs, projects, tech data
   pages/               one component per route
   lib/                 cn() and usePageMeta()
@@ -48,9 +48,9 @@ design-system/armin-portfolio/MASTER.md
 
 ## Design
 
-Terminal-native editorial: near-black dotted grid, sharp hairline surfaces, one orange accent,
-JetBrains Mono for display and labels, IBM Plex Sans for body text, a command palette, and an
-editor-style status-bar footer. Tokens live in `src/index.css`; the system is documented in
+Dark minimal: flat near-black background, off-white text, one near-white accent, IBM Plex Sans
+throughout, pill buttons/chips, and generous whitespace. Tokens live in `src/index.css`; the
+system is documented in
 [`design-system/armin-portfolio/MASTER.md`](design-system/armin-portfolio/MASTER.md).
 
 ## SEO and deploy
@@ -62,7 +62,6 @@ editor-style status-bar footer. Tokens live in `src/index.css`; the system is do
 
 ## Navigation
 
-- Numbered primary nav with an animated active underline
-- `Ctrl/⌘ K` command palette for page jumps, external links, copy email, and printing the CV
-- `/who-am-i` follows the About Me standard: three bio beats, interests, obfuscated contact, and
-  the two closing quotes
+- Simple primary nav (Home, Work, CV, Contact) with a pill active state; mobile dropdown menu
+- Home (`/`) is the About page itself: three bio beats, facts, interests, obfuscated contact,
+  and the two closing quotes. `/who-am-i` redirects to `/` for old links
