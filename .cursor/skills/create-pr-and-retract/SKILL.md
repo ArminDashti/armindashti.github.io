@@ -30,7 +30,7 @@ metadata:
 
 Treat it as invalid and retract when any of these are true:
 
-- The user’s request changed or was cancelled, and the PR no longer matches.
+- The user's request changed or was cancelled, and the PR no longer matches.
 - You found a better approach and the old PR would mislead reviewers.
 - Checks fail for a reason you cannot fix without rewriting the intent.
 - The change was already landed another way, or the branch is obsolete.
