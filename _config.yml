@@ -8,7 +8,6 @@ exclude:
   - metadata.json
   - graphify-out
   - .agents
-  - .gitnexus
   - node_modules
   - src
   - _legacy
